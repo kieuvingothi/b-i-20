@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô Phỏng Đèn Kéo Quân 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #111;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+            font-family: Arial, sans-serif;
+        }
+
+        .den-keo-quan-container {
+            width: 200px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: xoayDen 15s linear infinite;
+            cursor: pointer;
+        }
+
+        .mat-den {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            backface-visibility: visible;
+            transition: filter 0.3s;
+        }
+
+        .mat-den img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .den-keo-quan-container:hover {
+            animation-play-state: paused;
+        }
+
+        .mat-den:hover img {
+            opacity: 1;
+            filter: brightness(1.2);
+        }
+
+        .mat-den:nth-child(1) { transform: rotateY(0deg) translateZ(173px); }
+        .mat-den:nth-child(2) { transform: rotateY(60deg) translateZ(173px); }
+        .mat-den:nth-child(3) { transform: rotateY(120deg) translateZ(173px); }
+        .mat-den:nth-child(4) { transform: rotateY(180deg) translateZ(173px); }
+        .mat-den:nth-child(5) { transform: rotateY(240deg) translateZ(173px); }
+        .mat-den:nth-child(6) { transform: rotateY(300deg) translateZ(173px); }
+
+        @keyframes xoayDen {
+            from {
+                transform: rotateX(-5deg) rotateY(0deg);
+            }
+            to {
+                transform: rotateX(-5deg) rotateY(360deg);
+            }
+        }
+
+        .huong-dan {
+            position: absolute;
+            bottom: 30px;
+            color: #fff;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-align: center;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="den-keo-quan-container" id="denKeoQuan">
+        <div class="mat-den"><img src="anh1.png" alt="Ảnh 1"></div>
+        <div class="mat-den"><img src="anh2.png" alt="Ảnh 2"></div>
+        <div class="mat-den"><img src="anh3.png" alt="Ảnh 3"></div>
+        <div class="mat-den"><img src="anh4.png" alt="Ảnh 4"></div>
+        <div class="mat-den"><img src="anh5.png" alt="Ảnh 5"></div>
+        <div class="mat-den"><img src="anh6.png" alt="Ảnh 6"></div>
+    </div>
+
+    <div class="huong-dan">Rê chuột vào hình để dừng đèn - Di chuyển chuột ra ngoài để quay tiếp</div>
+
+    <script>
+        const denKeoQuan = document.getElementById('denKeoQuan');
+
+        denKeoQuan.addEventListener('mouseenter', () => {
+            denKeoQuan.style.animationPlayState = 'paused';
+        });
+
+        denKeoQuan.addEventListener('mouseleave', () => {
+            denKeoQuan.style.animationPlayState = 'running';
+        });
+    </script>
+</body>
+</html>
